@@ -13,14 +13,15 @@ A free, open-source, zero-dependency **local passport, visa, OCI, PAN, and ID ph
 
 - **100% Private, Free & Offline:** Runs locally on `127.0.0.1` with no cloud uploads, no watermarks, and no download paywalls.
 - **Zero Installs:** Uses only Python's standard library + HTML5 Canvas (no `pip install`, no `npm install`, no ImageMagick/Typst required).
-- **Kiosk & Portal Ready:** Export `300`/`600 DPI` **4×6 composite sheets** (ready for cheap \$0.20–\$0.40 prints at CVS, Walgreens, Walmart, or home printers) with vector-cut-mark PDFs, or tune JPEG quality with live `KB` estimates for strict portals (OCI `< 200 KB`, PAN `< 50 KB`, VFS Global / Indian e-Visa).
+- **Single Digital Photos (Online Portals):** Save or download a standalone `JPEG`, `PNG`, or `WebP` at exact physical/pixel dimensions (`51×51 mm`, `35×45 mm`, `35×35 mm`, `25×35 mm`, or custom) with embedded DPI and a live `KB` file-size estimate for strict upload caps (OCI `< 200 KB`, PAN `< 50 KB`, VFS Global / Indian e-Visa).
+- **Multi-Photo Print Sheets (Optional):** Arrange one or multiple photo sizes onto `4×6 in`, `5×7 in`, `A4`, or `US Letter` sheets with exterior cut marks—export as `300`/`600 DPI` JPEG/PNG (ready for cheap ~\$0.20–\$0.40 prints at CVS, Walgreens, Walmart, or home printers) or as a vector-cut-mark PDF.
 
 ---
 
 ## Quick Start
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/kartik0trivedi/Px.git
 cd Px
 python3 server.py
 ```
@@ -37,8 +38,8 @@ Your default browser opens automatically to **Px Studio**.
    - Pick a preset (**51 × 51 mm** India Visa / OCI / US, **35 × 45 mm** India Passport / Exams, **35 × 35 mm** Form, **25 × 35 mm** PAN, **20 × 25 mm** Stamp, **50 × 70 mm** Canada) or enter custom `mm` / `cm` / `in` / `px` dimensions.
    - Drag to reposition, scroll to zoom, straighten/rotate, and align using the toggleable Passport Head & Eye guide.
    - Fine-tune lighting & color with live RGB histogram, Auto Enhance / Auto WB / Auto Levels, Exposure, Highlights/Shadows, Temperature/Tint, Skin-Safe Vibrance, Sharpness, and more. Hold **Space** to compare against the original.
-   - Click **Save Photo** (saves to `exports/` with embedded DPI metadata) or **`+ Save to Tray`** to queue the cutout for printing.
-3. **Compose & Print (`2. Print Sheet`):**
+   - Click **Save Photo** (saves a single photo to `exports/` with embedded DPI metadata) or **Download** if you only need a single digital photo—or click **`+ Save to Tray`** to queue the cutout for a multi-photo print sheet.
+3. **Compose & Print Sheet *(Optional — `2. Print Sheet`)*:**
    - Pick any paper size (`4 × 6 in`, `5 × 7 in`, `A4`, `US Letter`, `A5`, `A6`, or custom).
    - Use **`− / +`** or **Fill** on any cutout in the bottom **Photo Tray** to mix multiple sizes or people on one sheet.
    - Choose a packing algorithm (**Guillotine — Straight Cuts**, **Best-Fit Shelf**, or **MaxRects**) and toggle exterior corner cut marks.
