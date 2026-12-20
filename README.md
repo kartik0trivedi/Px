@@ -1,4 +1,4 @@
-# Px Studio — Local Passport & Print Sheet Studio
+# Px — Local Passport & Print Sheet Studio
 
 A zero-dependency, 100% local web app for resizing, color-correcting, and laying out passport, visa, OCI, PAN, and form photos onto printable sheets with cut marks.
 
