@@ -1,5 +1,11 @@
 # Px — Free Offline Passport Photo Maker & Print Sheet Generator
 
+[![License: MIT](https://img.shields.io/github/license/kartik0trivedi/Px?style=flat)](./LICENSE)
+![Privacy: 100% Offline | No Uploads](https://img.shields.io/badge/Privacy-100%25%20Offline%20%7C%20No%20Uploads-2ea44f?style=flat)
+![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Zero-4c8dff?style=flat)
+![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776ab?style=flat&logo=python&logoColor=white)
+![OS: macOS | Windows | Linux](https://img.shields.io/badge/OS-macOS%20%7C%20Windows%20%7C%20Linux-555?style=flat)
+
 A free, open-source, zero-dependency **local passport, visa, OCI, PAN, and ID photo maker** with built-in color correction, a persistent Photo Tray, and a **4×6/A4/US Letter printable photo sheet generator with cut marks**.
 
 - **100% Private, Free & Offline:** Runs locally on `127.0.0.1` with no cloud uploads, no watermarks, and no download paywalls.
