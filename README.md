@@ -1,0 +1,51 @@
+# Px Studio — Local Passport & Print Sheet Studio
+
+A zero-dependency, 100% local web app for resizing, color-correcting, and laying out passport, visa, OCI, PAN, and form photos onto printable sheets with cut marks.
+
+- **Zero installs:** Runs on Python's built-in standard library + HTML5 Canvas (no `pip install`, no `npm install`).
+- **Private by default:** Everything runs locally on `127.0.0.1`—your photos never leave your computer.
+
+---
+
+## Quick Start
+
+```bash
+git clone <your-repo-url>
+cd Px
+python3 server.py
+```
+
+Your default browser opens automatically to **Px Studio**.
+*(Use `python3 server.py --no-open` to start the server without opening a browser tab, or `--port 9000` to pick a custom port.)*
+
+---
+
+## How to Use
+
+1. **Open a photo:** Drag & drop any JPG, PNG, WebP, or iPhone HEIC photo onto the canvas, click **Choose Photo**, or click **Try Example Photo** to explore with the built-in sample portrait.
+2. **Edit & Frame (`1. Edit Photo`):**
+   - Pick a preset (**51 × 51 mm** India Visa / OCI / US, **35 × 45 mm** India Passport / Exams, **35 × 35 mm** Form, **25 × 35 mm** PAN, **20 × 25 mm** Stamp, **50 × 70 mm** Canada) or enter custom `mm` / `cm` / `in` / `px` dimensions.
+   - Drag to reposition, scroll to zoom, straighten/rotate, and align using the toggleable Passport Head & Eye guide.
+   - Fine-tune lighting & color with live RGB histogram, Auto Enhance / Auto WB / Auto Levels, Exposure, Highlights/Shadows, Temperature/Tint, Skin-Safe Vibrance, Sharpness, and more. Hold **Space** to compare against the original.
+   - Click **Save Photo** (saves to `exports/` with embedded DPI metadata) or **`+ Save to Tray`** to queue the cutout for printing.
+3. **Compose & Print (`2. Print Sheet`):**
+   - Pick any paper size (`4 × 6 in`, `5 × 7 in`, `A4`, `US Letter`, `A5`, `A6`, or custom).
+   - Use **`− / +`** or **Fill** on any cutout in the bottom **Photo Tray** to mix multiple sizes or people on one sheet.
+   - Choose a packing algorithm (**Guillotine — Straight Cuts**, **Best-Fit Shelf**, or **MaxRects**) and toggle exterior corner cut marks.
+   - Export as **300 / 600 DPI JPEG / PNG** (for photo kiosks) or **Vector PDF** (print at **100% / Actual Size**).
+
+---
+
+## Folder Structure
+
+```text
+Px/
+├── server.py            # Local Python stdlib web server
+├── README.md
+├── .gitignore           # Keeps personal photos, exports, and tray out of git
+├── static/              # Web UI (index.html, styles.css, app.js, example_photo.jpg)
+├── photos/              # (Optional) drop source photos here to see them in the header picker
+└── exports/             # All saved single photos and print sheets are written here
+```
+
+> **Note on iPhone HEIC photos:** On macOS, HEIC photos convert automatically using Apple's built-in `sips`. On Windows/Linux, JPG/PNG/WebP work out of the box, and HEIC works if ImageMagick (`magick`) or `libheif` (`heif-convert`) is installed.

@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Px Studio — Passport &amp; Print Sheet Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">Px</span>
+          <div class="brand-text">
+            <h1>Px Studio</h1>
+            <span>Passport &amp; Print Sheet</span>
+          </div>
+        </div>
+
+        <div class="divider-v" aria-hidden="true"></div>
+
+        <!-- Mode Tabs -->
+        <nav class="mode-tabs" role="tablist" aria-label="Studio workspace mode">
+          <button id="tabEditBtn" type="button" class="mode-tab active" role="tab" aria-selected="true">
+            1. Edit Photo
+          </button>
+          <button id="tabSheetBtn" type="button" class="mode-tab" role="tab" aria-selected="false">
+            2. Print Sheet <span class="tab-count" id="sheetCountBadge">0</span>
+          </button>
+        </nav>
+
+        <div class="divider-v editor-only" aria-hidden="true"></div>
+
+        <div class="file-controls editor-only">
+          <label class="sr-only" for="workspaceSelect">Photos folder</label>
+          <select id="workspaceSelect" class="select-input" title="Load photo from photos/ folder" hidden></select>
+          <label class="btn btn-secondary" for="fileInput" title="Open an image from your computer">
+            Open Photo
+          </label>
+          <button id="loadExampleTopBtn" type="button" class="btn btn-ghost" title="Load built-in example portrait">
+            Example
+          </button>
+          <input id="fileInput" type="file" accept="image/*,.heic,.heif" hidden />
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="spec-pill editor-only" id="specPill" title="Current frame dimensions, output resolution, and estimated file size">
+          <span id="specPhysical">51 × 51 mm</span>
+          <span class="dot">·</span>
+          <span id="specPixels">602 × 602 px</span>
+          <span class="dot">·</span>
+          <span id="specDpi">300 DPI</span>
+          <span class="dot">·</span>
+          <span id="specFileSize">~— KB</span>
+        </div>
+
+        <div class="spec-pill sheet-only" id="sheetSpecPill" hidden title="Print sheet paper dimensions and resolution">
+          <span id="sheetSpecPhysical">6 × 4 in (152.4 × 101.6 mm)</span>
+          <span class="dot">·</span>
+          <span id="sheetSpecPixels">1800 × 1200 px</span>
+          <span class="dot">·</span>
+          <span id="sheetSpecDpi">300 DPI</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Editor Actions -->
+        <button id="compareBtn" type="button" class="btn btn-ghost editor-only" title="Hold (or press Space) to view original unedited photo">
+          Compare
+        </button>
+        <button id="addToSheetBtn" type="button" class="btn btn-accent editor-only" title="Save this sized & color-corrected cutout into the Photo Tray">
+          + Save to Tray
+        </button>
+        <button id="saveFolderBtn" type="button" class="btn btn-primary editor-only" title="Save into exports/ folder (Ctrl/Cmd+S)">
+          Save Photo
+        </button>
+        <button id="downloadBtn" type="button" class="btn btn-secondary editor-only" title="Download photo via browser">
+          Download
+        </button>
+
+        <!-- Print Sheet Actions -->
+        <button id="saveSheetFolderBtn" type="button" class="btn btn-primary sheet-only" hidden title="Save Print Sheet into exports/ folder">
+          Save Sheet
+        </button>
+        <button id="downloadSheetBtn" type="button" class="btn btn-secondary sheet-only" hidden title="Download Print Sheet via browser">
+          Download
+        </button>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: PHOTO EDITOR                                                -->
+    <!-- =================================================================== -->
+    <main class="studio-layout" id="editorView">
+      <!-- Left Sidebar: Frame, Transform & Export -->
+      <aside class="panel panel-left" aria-label="Frame, resize, and export settings">
+        <!-- Frame Size Section -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Frame Size</h2>
+            <span class="badge">Passport / Form</span>
+          </div>
+
+          <div class="preset-grid" id="framePresets" role="group" aria-label="Standard photo frame presets">
+            <button type="button" class="chip active" data-w="51" data-h="51" data-unit="mm" data-label="51x51mm">
+              <strong>51 × 51 mm</strong>
+              <small>India Visa / OCI / US</small>
+            </button>
+            <button type="button" class="chip" data-w="35" data-h="45" data-unit="mm" data-label="35x45mm">
+              <strong>35 × 45 mm</strong>
+              <small>India Passport / Exams</small>
+            </button>
+            <button type="button" class="chip" data-w="35" data-h="35" data-unit="mm" data-label="35x35mm">
+              <strong>35 × 35 mm</strong>
+              <small>India Form / Square</small>
+            </button>
+            <button type="button" class="chip" data-w="25" data-h="35" data-unit="mm" data-label="25x35mm">
+              <strong>25 × 35 mm</strong>
+              <small>India PAN Card</small>
+            </button>
+            <button type="button" class="chip" data-w="20" data-h="25" data-unit="mm" data-label="20x25mm">
+              <strong>20 × 25 mm</strong>
+              <small>India Stamp Size</small>
+            </button>
+            <button type="button" class="chip" data-w="50" data-h="70" data-unit="mm" data-label="50x70mm">
+              <strong>50 × 70 mm</strong>
+              <small>Canada Passport</small>
+            </button>
+          </div>
+
+          <div class="custom-frame-row">
+            <div class="field">
+              <label for="frameWidth">Width</label>
+              <input id="frameWidth" type="number" min="1" max="5000" step="0.5" value="51" />
+            </div>
+            <button id="swapDimsBtn" type="button" class="icon-btn" title="Swap width and height" aria-label="Swap width and height">
+              ⇄
+            </button>
+            <div class="field">
+              <label for="frameHeight">Height</label>
+              <input id="frameHeight" type="number" min="1" max="5000" step="0.5" value="51" />
+            </div>
+            <div class="field field-unit">
+              <label for="frameUnit">Unit</label>
+              <select id="frameUnit">
+                <option value="mm" selected>mm</option>
+                <option value="cm">cm</option>
+                <option value="in">in</option>
+                <option value="px">px</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="dpi-row">
+            <label for="dpiSelect">Print DPI</label>
+            <div class="dpi-controls">
+              <select id="dpiSelect">
+                <option value="150">150 DPI (Web)</option>
+                <option value="300" selected>300 DPI (Standard)</option>
+                <option value="600">600 DPI (High-Res)</option>
+                <option value="custom">Custom</option>
+              </select>
+              <input id="customDpi" type="number" min="72" max="1200" step="1" value="300" hidden aria-label="Custom DPI" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Photo Resize & Position Section -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Photo Resize &amp; Framing</h2>
+            <button id="resetTransformBtn" type="button" class="link-btn">Reset</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="zoomSlider">Photo Scale</label>
+              <output id="zoomVal">100%</output>
+            </div>
+            <input id="zoomSlider" type="range" min="10" max="400" step="1" value="100" data-default="100" />
+          </div>
+
+          <div class="btn-row">
+            <button id="fitFillBtn" type="button" class="btn btn-sm btn-secondary">Fill Frame</button>
+            <button id="fitContainBtn" type="button" class="btn btn-sm btn-secondary">Fit Inside</button>
+            <button id="centerBtn" type="button" class="btn btn-sm btn-secondary">Center</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="straightenSlider">Straighten</label>
+              <output id="straightenVal">0.0°</output>
+            </div>
+            <input id="straightenSlider" type="range" min="-45" max="45" step="0.5" value="0" data-default="0" />
+          </div>
+
+          <div class="btn-row">
+            <button id="rotLeftBtn" type="button" class="btn btn-sm btn-secondary" title="Rotate 90° Counter-Clockwise">↺ 90°</button>
+            <button id="rotRightBtn" type="button" class="btn btn-sm btn-secondary" title="Rotate 90° Clockwise">↻ 90°</button>
+            <button id="flipHBtn" type="button" class="btn btn-sm btn-secondary" title="Flip Horizontal">⇆ Flip H</button>
+            <button id="flipVBtn" type="button" class="btn btn-sm btn-secondary" title="Flip Vertical">⇅ Flip V</button>
+          </div>
+
+          <div class="bg-row">
+            <span>Frame Fill</span>
+            <div class="swatch-group">
+              <button type="button" class="swatch active" data-bg="#ffffff" style="background:#ffffff" title="Pure White"></button>
+              <button type="button" class="swatch" data-bg="#f4f6f8" style="background:#f4f6f8" title="Off-White"></button>
+              <button type="button" class="swatch" data-bg="#dbe9f6" style="background:#dbe9f6" title="Light Blue"></button>
+              <button type="button" class="swatch" data-bg="#000000" style="background:#000000" title="Black"></button>
+              <label class="swatch swatch-picker" title="Custom background color">
+                <input id="bgColorPicker" type="color" value="#ffffff" />
+              </label>
+            </div>
+          </div>
+
+          <div class="toggle-group">
+            <label class="toggle-item">
+              <input id="guidePassport" type="checkbox" checked />
+              <span>Passport Head &amp; Eye Guide</span>
+            </label>
+            <label class="toggle-item">
+              <input id="guideGrid" type="checkbox" />
+              <span>Rule of Thirds Grid</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Single Photo Export Settings -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Single Photo Export</h2>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="exportFormat">Format</label>
+              <select id="exportFormat">
+                <option value="image/jpeg" selected>JPEG (.jpg)</option>
+                <option value="image/png">PNG (.png)</option>
+                <option value="image/webp">WebP (.webp)</option>
+              </select>
+            </div>
+            <div class="field" id="qualityGroup">
+              <label for="qualitySlider">Quality (<span id="qualityVal">95%</span>)</label>
+              <input id="qualitySlider" type="range" min="40" max="100" step="1" value="95" data-default="95" style="margin-top:8px" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="exportFilename">Save Filename</label>
+            <input id="exportFilename" type="text" value="example_photo_51x51mm_300dpi.jpg" spellcheck="false" />
+          </div>
+        </section>
+      </aside>
+
+      <!-- Center Interactive Canvas Stage -->
+      <section class="stage-area" id="stageArea" aria-label="Interactive photo preview">
+        <div class="stage-canvas-wrap" id="canvasWrap">
+          <canvas id="previewCanvas" width="600" height="600"></canvas>
+          <div class="compare-badge" id="compareBadge" hidden>ORIGINAL (UNEDITED)</div>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-card">
+              <div class="empty-icon">📷</div>
+              <h3>Open a photo to get started</h3>
+              <p>Drag &amp; drop a JPG, PNG, WebP, or iPhone HEIC photo anywhere here</p>
+              <div class="empty-actions">
+                <label class="btn btn-primary" for="fileInput">Choose Photo</label>
+                <button id="loadExampleBtn" type="button" class="btn btn-secondary">Try Example Photo</button>
+              </div>
+              <small class="empty-tip">1. Frame &amp; color-correct · 2. Save to Photo Tray · 3. Arrange &amp; print on any paper size</small>
+            </div>
+          </div>
+          <div class="drop-overlay" id="dropOverlay" hidden>
+            <span>Drop photo to load into Px Studio</span>
+          </div>
+        </div>
+
+        <footer class="stage-footer">
+          <div class="hint-text">
+            Drag photo to reposition · Scroll to zoom · Double-click any slider to reset · Hold <kbd>Space</kbd> to compare
+          </div>
+          <div class="source-meta" id="sourceMeta">No photo loaded</div>
+        </footer>
+      </section>
+
+      <!-- Right Sidebar: Color Correction & Detail -->
+      <aside class="panel panel-right" aria-label="Color correction and image adjustments">
+        <!-- Histogram & Auto -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Histogram &amp; Auto</h2>
+            <button id="resetColorBtn" type="button" class="link-btn">Reset Color</button>
+          </div>
+
+          <canvas id="histogramCanvas" class="histogram" width="260" height="78" aria-label="RGB color histogram"></canvas>
+
+          <div class="btn-row">
+            <button id="autoEnhanceBtn" type="button" class="btn btn-sm btn-accent">✦ Auto Enhance</button>
+            <button id="autoWbBtn" type="button" class="btn btn-sm btn-secondary">Auto WB</button>
+            <button id="autoLevelsBtn" type="button" class="btn btn-sm btn-secondary">Auto Levels</button>
+          </div>
+
+          <div class="look-row" id="colorPresets" role="group" aria-label="Color look presets">
+            <button type="button" class="pill-btn active" data-look="none">Natural</button>
+            <button type="button" class="pill-btn" data-look="passport">Passport Clean</button>
+            <button type="button" class="pill-btn" data-look="vivid">Vivid</button>
+            <button type="button" class="pill-btn" data-look="warm">Warm</button>
+            <button type="button" class="pill-btn" data-look="cool">Cool</button>
+            <button type="button" class="pill-btn" data-look="bw">B&amp;W</button>
+            <button type="button" class="pill-btn" data-look="sepia">Sepia</button>
+          </div>
+        </section>
+
+        <!-- Light & Tone -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Light &amp; Tone</h2>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="exposureSlider">Exposure</label>
+              <output id="exposureVal">0.00 EV</output>
+            </div>
+            <input id="exposureSlider" type="range" min="-2" max="2" step="0.05" value="0" data-default="0" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="brightnessSlider">Brightness</label>
+              <output id="brightnessVal">0</output>
+            </div>
+            <input id="brightnessSlider" type="range" min="-100" max="100" step="1" value="0" data-default="0" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="contrastSlider">Contrast</label>
+              <output id="contrastVal">0</output>
+            </div>
+            <input id="contrastSlider" type="range" min="-100" max="100" step="1" value="0" data-default="0" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="highlightsSlider">Highlights</label>
+              <output id="highlightsVal">0</output>
+            </div>
+            <input id="highlightsSlider" type="range" min="-100" max="100" step="1" value="0" data-default="0" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="shadowsSlider">Shadows</label>
+              <output id="shadowsVal">0</output>
+            </div>
+            <input id="shadowsSlider" type="range" min="-100" max="100" step="1" value="0" data-default="0" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="gammaSlider">Gamma</label>
+              <output id="gammaVal">1.00</output>
+            </div>
+            <input id="gammaSlider" type="range" min="0.4" max="2.4" step="0.02" value="1" data-default="1" />
+          </div>
+        </section>
+
+        <!-- Color & White Balance -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Color &amp; White Balance</h2>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="tempSlider">Temperature</label>
+              <output id="tempVal">0</output>
+            </div>
+            <input id="tempSlider" class="slider-temp" type="range" min="-100" max="100" step="1" value="0" data-default="0" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="tintSlider">Tint</label>
+              <output id="tintVal">0</output>
+            </div>
+            <input id="tintSlider" class="slider-tint" type="range" min="-100" max="100" step="1" value="0" data-default="0" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="saturationSlider">Saturation</label>
+              <output id="saturationVal">0</output>
+            </div>
+            <input id="saturationSlider" type="range" min="-100" max="100" step="1" value="0" data-default="0" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="vibranceSlider">Vibrance (Skin-Safe)</label>
+              <output id="vibranceVal">0</output>
+            </div>
+            <input id="vibranceSlider" type="range" min="-100" max="100" step="1" value="0" data-default="0" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="hueSlider">Hue Shift</label>
+              <output id="hueVal">0°</output>
+            </div>
+            <input id="hueSlider" type="range" min="-180" max="180" step="1" value="0" data-default="0" />
+          </div>
+
+          <details class="rgb-details">
+            <summary>RGB Channel Balance</summary>
+            <div class="rgb-sliders">
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="redGainSlider">Red</label>
+                  <output id="redGainVal">100%</output>
+                </div>
+                <input id="redGainSlider" type="range" min="50" max="150" step="1" value="100" data-default="100" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="greenGainSlider">Green</label>
+                  <output id="greenGainVal">100%</output>
+                </div>
+                <input id="greenGainSlider" type="range" min="50" max="150" step="1" value="100" data-default="100" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="blueGainSlider">Blue</label>
+                  <output id="blueGainVal">100%</output>
+                </div>
+                <input id="blueGainSlider" type="range" min="50" max="150" step="1" value="100" data-default="100" />
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- Detail & Finish -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Detail &amp; Finish</h2>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="sharpnessSlider">Sharpness</label>
+              <output id="sharpnessVal">0</output>
+            </div>
+            <input id="sharpnessSlider" type="range" min="0" max="100" step="1" value="0" data-default="0" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="softenSlider">Soften / Denoise</label>
+              <output id="softenVal">0</output>
+            </div>
+            <input id="softenSlider" type="range" min="0" max="100" step="1" value="0" data-default="0" />
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: PRINT SHEET COMPOSER                                        -->
+    <!-- =================================================================== -->
+    <main class="studio-layout sheet-layout" id="sheetView" hidden>
+      <!-- Left Sidebar: Paper Size, Cut Marks & Export -->
+      <aside class="panel panel-left" aria-label="Print sheet paper and cut mark settings">
+        <section class="card">
+          <div class="card-header">
+            <h2>Paper Size</h2>
+            <button id="sheetOrientBtn" type="button" class="link-btn">Landscape ⇄ Portrait</button>
+          </div>
+
+          <div class="preset-grid" id="paperPresets" role="group" aria-label="Standard paper sizes">
+            <button type="button" class="chip active" data-w="152.4" data-h="101.6" data-label="4x6in">
+              <strong>4 × 6 in</strong>
+              <small>Postcard (152×102mm)</small>
+            </button>
+            <button type="button" class="chip" data-w="177.8" data-h="127" data-label="5x7in">
+              <strong>5 × 7 in</strong>
+              <small>Photo (178×127mm)</small>
+            </button>
+            <button type="button" class="chip" data-w="210" data-h="297" data-label="A4">
+              <strong>A4</strong>
+              <small>210 × 297 mm</small>
+            </button>
+            <button type="button" class="chip" data-w="215.9" data-h="279.4" data-label="Letter">
+              <strong>US Letter</strong>
+              <small>8.5 × 11 in</small>
+            </button>
+            <button type="button" class="chip" data-w="148" data-h="210" data-label="A5">
+              <strong>A5</strong>
+              <small>148 × 210 mm</small>
+            </button>
+            <button type="button" class="chip" data-w="148" data-h="105" data-label="A6">
+              <strong>A6</strong>
+              <small>148 × 105 mm</small>
+            </button>
+          </div>
+
+          <div class="custom-frame-row">
+            <div class="field">
+              <label for="paperWidth">Width</label>
+              <input id="paperWidth" type="number" min="20" max="1000" step="0.5" value="152.4" />
+            </div>
+            <div class="field">
+              <label for="paperHeight">Height</label>
+              <input id="paperHeight" type="number" min="20" max="1000" step="0.5" value="101.6" />
+            </div>
+            <div class="field field-unit">
+              <label for="paperUnit">Unit</label>
+              <select id="paperUnit">
+                <option value="mm" selected>mm</option>
+                <option value="in">in</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="dpi-row">
+            <label for="sheetDpiSelect">Output DPI</label>
+            <div class="dpi-controls">
+              <select id="sheetDpiSelect">
+                <option value="300" selected>300 DPI (Standard)</option>
+                <option value="600">600 DPI (High-Res)</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Layout &amp; Cut Marks</h2>
+            <button id="reLayoutBtn" type="button" class="link-btn">Auto-Arrange</button>
+          </div>
+
+          <div class="field">
+            <label for="sheetAlgoSelect">Packing Algorithm</label>
+            <select id="sheetAlgoSelect">
+              <option value="guillotine" selected>Guillotine — Straight Cuts (Default)</option>
+              <option value="bfdh">Best-Fit Shelf — Clean Rows</option>
+              <option value="maxrects">MaxRects — Tightest Fit</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="sheetMargin">Min Margin (mm)</label>
+              <input id="sheetMargin" type="number" min="0" max="30" step="0.5" value="5" />
+            </div>
+            <div class="field">
+              <label for="sheetGap">Photo Gap (mm)</label>
+              <input id="sheetGap" type="number" min="0" max="30" step="0.5" value="5" />
+            </div>
+          </div>
+
+          <div class="toggle-group">
+            <label class="toggle-item">
+              <input id="sheetAllowRotate" type="checkbox" checked />
+              <span>Allow 90° Rotation (Fits More Rectangular Photos)</span>
+            </label>
+            <label class="toggle-item">
+              <input id="sheetCutMarks" type="checkbox" checked />
+              <span>Exterior Corner Cut Marks</span>
+            </label>
+            <label class="toggle-item">
+              <input id="sheetDashedGuide" type="checkbox" />
+              <span>Subtle Cut Outline Around Photos</span>
+            </label>
+            <label class="toggle-item">
+              <input id="sheetLegend" type="checkbox" checked />
+              <span>Print Info Legend (100% Scale Note)</span>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="markLen">Mark Length (mm)</label>
+              <input id="markLen" type="number" min="1" max="10" step="0.5" value="3" />
+            </div>
+            <div class="field">
+              <label for="markGap">Mark Offset (mm)</label>
+              <input id="markGap" type="number" min="0" max="5" step="0.2" value="0.6" />
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Export Sheet</h2>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="sheetExportFormat">Format</label>
+              <select id="sheetExportFormat">
+                <option value="image/jpeg" selected>JPEG (.jpg) — Photo Kiosk</option>
+                <option value="application/pdf">PDF (.pdf) — Vector Marks</option>
+                <option value="image/png">PNG (.png) — Lossless</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sheetFilename">Save Filename</label>
+            <input id="sheetFilename" type="text" value="print_sheet_4x6in_300dpi.jpg" spellcheck="false" />
+          </div>
+        </section>
+      </aside>
+
+      <!-- Center Stage: Live Paper Sheet Preview -->
+      <section class="stage-area" aria-label="Interactive print sheet preview">
+        <div class="stage-canvas-wrap" id="sheetCanvasWrap">
+          <canvas id="sheetCanvas" width="900" height="600"></canvas>
+          <div class="sheet-overflow-badge" id="sheetOverflowBadge" hidden>
+            Some photos don't fit on this paper size — reduce copies or pick a larger sheet
+          </div>
+          <div class="empty-state" id="sheetEmptyState">
+            <div class="empty-icon">🖨️</div>
+            <h3>No photos selected for this sheet</h3>
+            <p>Use the <strong>− / +</strong> buttons on any photo in the <strong>Photo Tray</strong> below to place it here</p>
+          </div>
+        </div>
+
+        <footer class="stage-footer">
+          <div class="hint-text">
+            Drag any photo on the sheet to fine-tune position · Print at 100% / Actual Size (no scaling)
+          </div>
+          <div class="source-meta" id="sheetStatusMeta">0 photos placed</div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- SHARED BOTTOM PHOTO TRAY (Visible across Edit & Print Sheet tabs)   -->
+    <!-- =================================================================== -->
+    <section class="photo-tray-dock" id="photoTrayDock" aria-label="Prepared photo tray">
+      <div class="tray-dock-header">
+        <div class="tray-dock-left">
+          <button id="toggleTrayBtn" type="button" class="tray-toggle-btn" aria-expanded="true">
+            <span id="trayChevron">▾</span>
+            <strong>Photo Tray</strong>
+            <span class="tab-count" id="trayCountBadge">0</span>
+          </button>
+          <span class="tray-subtitle">Saved cutouts ready for printing · Adjust copies with <strong>− / +</strong></span>
+        </div>
+
+        <div class="tray-dock-actions">
+          <button id="addCurrentToSheetBtn" type="button" class="btn btn-sm btn-accent">
+            + Save Current Cutout
+          </button>
+
+          <div class="tray-import-inline" id="trayImportWrap" hidden>
+            <select id="folderPhotoSelect" class="tray-select" title="Import an existing photo from exports/ or photos/">
+              <option value="">Folder images…</option>
+            </select>
+            <input id="folderPhotoW" class="tray-dim-input" type="number" min="5" max="300" step="0.5" value="51" title="Width (mm)" aria-label="Import width in mm" />
+            <span class="tray-dim-x">×</span>
+            <input id="folderPhotoH" class="tray-dim-input" type="number" min="5" max="300" step="0.5" value="51" title="Height (mm)" aria-label="Import height in mm" />
+            <span class="tray-dim-unit">mm</span>
+            <button id="addFolderPhotoBtn" type="button" class="btn btn-sm btn-secondary">Import</button>
+          </div>
+
+          <button id="clearSheetQtyBtn" type="button" class="link-btn" title="Set all sheet quantities to 0 (keeps photos in tray)">Clear Sheet</button>
+          <button id="clearSheetBtn" type="button" class="link-btn danger-link" title="Remove all photos from tray">Clear Tray</button>
+        </div>
+      </div>
+
+      <div class="tray-strip" id="trayList"></div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

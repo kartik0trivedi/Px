@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600">
+  <defs>
+    <!-- Soft studio backdrop gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#f7f8fa"/>
+      <stop offset="70%" stop-color="#eceff4"/>
+      <stop offset="100%" stop-color="#dfe5ee"/>
+    </radialGradient>
+
+    <!-- Warm natural skin shading -->
+    <radialGradient id="faceGrad" cx="46%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#f1c7a5"/>
+      <stop offset="65%" stop-color="#e2ae86"/>
+      <stop offset="100%" stop-color="#cc9269"/>
+    </radialGradient>
+
+    <linearGradient id="neckGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c3875e"/>
+      <stop offset="40%" stop-color="#dca67e"/>
+      <stop offset="100%" stop-color="#e5b48e"/>
+    </linearGradient>
+
+    <!-- Hair gradient -->
+    <linearGradient id="hairGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#3a3330"/>
+      <stop offset="45%" stop-color="#25201e"/>
+      <stop offset="100%" stop-color="#171413"/>
+    </linearGradient>
+
+    <!-- Blazer gradient -->
+    <linearGradient id="blazerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b3d59"/>
+      <stop offset="55%" stop-color="#1f2e46"/>
+      <stop offset="100%" stop-color="#162133"/>
+    </linearGradient>
+
+    <!-- Shirt gradient -->
+    <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e5eaf1"/>
+    </linearGradient>
+
+    <!-- Soft cheek blush -->
+    <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d87f68" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d87f68" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Studio Background -->
+  <rect width="1200" height="1600" fill="url(#bgGrad)"/>
+
+  <!-- Subtle shoulder backdrop shadow -->
+  <ellipse cx="600" cy="1480" rx="520" ry="260" fill="#cfd6e2" opacity="0.35"/>
+
+  <!-- Torso / Blazer -->
+  <path d="M 155 1600
+           C 170 1350, 235 1215, 400 1165
+           L 510 1130
+           L 690 1130
+           L 800 1165
+           C 965 1215, 1030 1350, 1045 1600 Z"
+        fill="url(#blazerGrad)"/>
+
+  <!-- Shirt V-neck inside blazer -->
+  <polygon points="485,1135 715,1135 600,1435" fill="url(#shirtGrad)"/>
+
+  <!-- Tie (subtle slate-teal for color pop) -->
+  <polygon points="575,1185 625,1185 618,1225 582,1225" fill="#2c5f7c"/>
+  <polygon points="582,1225 618,1225 632,1415 600,1445 568,1415" fill="#244f68"/>
+
+  <!-- Blazer Lapels -->
+  <path d="M 485 1135 L 430 1200 L 478 1245 L 455 1275 L 598 1455 L 515 1150 Z" fill="#18253a"/>
+  <path d="M 715 1135 L 770 1200 L 722 1245 L 745 1275 L 602 1455 L 685 1150 Z" fill="#18253a"/>
+
+  <!-- Shirt Collar -->
+  <path d="M 492 1090 L 585 1210 L 515 1215 L 472 1140 Z" fill="#f7f9fc" stroke="#d5dde8" stroke-width="3"/>
+  <path d="M 708 1090 L 615 1210 L 685 1215 L 728 1140 Z" fill="#f7f9fc" stroke="#d5dde8" stroke-width="3"/>
+
+  <!-- Neck -->
+  <path d="M 510 950 L 690 950 L 705 1135 C 655 1180, 545 1180, 495 1135 Z" fill="url(#neckGrad)"/>
+  <!-- Chin cast shadow on neck -->
+  <ellipse cx="600" cy="995" rx="95" ry="42" fill="#a86d49" opacity="0.35"/>
+
+  <!-- Back Hair Volume -->
+  <path d="M 358 630
+           C 340 430, 435 285, 600 285
+           C 765 285, 860 430, 842 630
+           C 835 720, 815 760, 795 780
+           L 405 780
+           C 385 760, 365 720, 358 630 Z"
+        fill="url(#hairGrad)"/>
+
+  <!-- Ears -->
+  <ellipse cx="385" cy="695" rx="34" ry="64" fill="#dda77f" stroke="#c88e66" stroke-width="3"/>
+  <path d="M 380 660 C 365 680, 368 720, 386 730" fill="none" stroke="#b97f58" stroke-width="5" stroke-linecap="round"/>
+
+  <ellipse cx="815" cy="695" rx="34" ry="64" fill="#dda77f" stroke="#c88e66" stroke-width="3"/>
+  <path d="M 820 660 C 835 680, 832 720, 814 730" fill="none" stroke="#b97f58" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Head / Face Shape -->
+  <path d="M 392 615
+           C 392 435, 478 355, 600 355
+           C 722 355, 808 435, 808 615
+           C 808 770, 760 885, 695 948
+           C 655 985, 628 1002, 600 1002
+           C 572 1002, 545 985, 505 948
+           C 440 885, 392 770, 392 615 Z"
+        fill="url(#faceGrad)"/>
+
+  <!-- Subtle Cheek Warmth -->
+  <ellipse cx="472" cy="755" rx="58" ry="38" fill="url(#cheekGrad)"/>
+  <ellipse cx="728" cy="755" rx="58" ry="38" fill="url(#cheekGrad)"/>
+
+  <!-- Front Hair / Side Part -->
+  <path d="M 380 620
+           C 372 480, 420 335, 595 315
+           C 745 298, 832 415, 822 618
+           C 810 535, 780 475, 738 450
+           C 680 418, 595 415, 520 438
+           C 455 458, 412 520, 380 620 Z"
+        fill="url(#hairGrad)"/>
+
+  <!-- Subtle Hair Highlight -->
+  <path d="M 465 380 C 535 340, 645 335, 720 375"
+        fill="none" stroke="#574e49" stroke-width="14" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Eyebrows -->
+  <path d="M 442 608 Q 498 584, 554 602" fill="none" stroke="#2c2522" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 646 602 Q 702 584, 758 608" fill="none" stroke="#2c2522" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Left Eye -->
+  <g>
+    <path d="M 454 662 Q 502 634, 550 662 Q 502 686, 454 662 Z" fill="#ffffff"/>
+    <circle cx="502" cy="660" r="20" fill="#473326"/>
+    <circle cx="502" cy="660" r="10" fill="#181210"/>
+    <circle cx="495" cy="653" r="4.5" fill="#ffffff"/>
+    <path d="M 450 662 Q 502 630, 554 662" fill="none" stroke="#2a211e" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 460 668 Q 502 685, 545 667" fill="none" stroke="#9e6d50" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Right Eye -->
+  <g>
+    <path d="M 650 662 Q 698 634, 746 662 Q 698 686, 650 662 Z" fill="#ffffff"/>
+    <circle cx="698" cy="660" r="20" fill="#473326"/>
+    <circle cx="698" cy="660" r="10" fill="#181210"/>
+    <circle cx="691" cy="653" r="4.5" fill="#ffffff"/>
+    <path d="M 646 662 Q 698 630, 750 662" fill="none" stroke="#2a211e" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 655 667 Q 698 685, 740 668" fill="none" stroke="#9e6d50" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Nose -->
+  <path d="M 600 658 L 594 762 C 584 776, 576 782, 588 788 C 596 792, 604 792, 612 788 C 624 782, 616 776, 606 762"
+        fill="none" stroke="#bc815b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 568 780 Q 600 798, 632 780" fill="none" stroke="#b67a54" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Neutral Passport Smile -->
+  <path d="M 526 856 Q 600 890, 674 856" fill="none" stroke="#9d584b" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M 548 874 Q 600 894, 652 874" fill="none" stroke="#c07a67" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Subtle Chin Highlight -->
+  <ellipse cx="600" cy="952" rx="34" ry="12" fill="#f5d1b4" opacity="0.35"/>
+</svg>

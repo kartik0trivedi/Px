@@ -1,0 +1,12 @@
+# User photos, exports, and persistent tray cutouts (never commit personal photos)
+photos/*
+!photos/.gitkeep
+exports/*
+!exports/.gitkeep
+.tray/
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
