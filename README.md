@@ -1,7 +1,10 @@
 # Px — Free Offline Passport Photo Maker & Print Sheet Generator
 
 [![License: MIT](https://img.shields.io/github/license/kartik0trivedi/Px?style=flat)](./LICENSE)
+[![CodeQL](https://github.com/kartik0trivedi/Px/actions/workflows/codeql.yml/badge.svg)](https://github.com/kartik0trivedi/Px/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/kartik0trivedi/Px/badge)](https://scorecard.dev/viewer/?uri=github.com/kartik0trivedi/Px)
 ![Privacy: 100% Offline | No Uploads](https://img.shields.io/badge/Privacy-100%25%20Offline%20%7C%20No%20Uploads-2ea44f?style=flat)
+![Telemetry: None](https://img.shields.io/badge/Telemetry-None-2ea44f?style=flat)
 ![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Zero-4c8dff?style=flat)
 ![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776ab?style=flat&logo=python&logoColor=white)
 ![OS: macOS | Windows | Linux](https://img.shields.io/badge/OS-macOS%20%7C%20Windows%20%7C%20Linux-555?style=flat)
