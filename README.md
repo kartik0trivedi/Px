@@ -1,9 +1,10 @@
-# Px — Local Passport & Print Sheet Studio
+# Px — Free Offline Passport Photo Maker & Print Sheet Generator
 
-A zero-dependency, 100% local web app for resizing, color-correcting, and laying out passport, visa, OCI, PAN, and form photos onto printable sheets with cut marks.
+A free, open-source, zero-dependency **local passport, visa, OCI, PAN, and ID photo maker** with built-in color correction, a persistent Photo Tray, and a **4×6/A4/US Letter printable photo sheet generator with cut marks**.
 
-- **Zero installs:** Runs on Python's built-in standard library + HTML5 Canvas (no `pip install`, no `npm install`).
-- **Private by default:** Everything runs locally on `127.0.0.1`—your photos never leave your computer.
+- **100% Private, Free & Offline:** Runs locally on `127.0.0.1` with no cloud uploads, no watermarks, and no download paywalls.
+- **Zero Installs:** Uses only Python's standard library + HTML5 Canvas (no `pip install`, no `npm install`, no ImageMagick/Typst required).
+- **Kiosk & Portal Ready:** Export `300`/`600 DPI` **4×6 composite sheets** (ready for cheap \$0.20–\$0.40 prints at CVS, Walgreens, Walmart, or home printers) with vector-cut-mark PDFs, or tune JPEG quality with live `KB` estimates for strict portals (OCI `< 200 KB`, PAN `< 50 KB`, VFS Global / Indian e-Visa).
 
 ---
 
